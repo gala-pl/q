@@ -1,0 +1,60 @@
+{
+  "name": "@gala-pl/q",
+  "version": "0.1.0-alpha.0",
+  "description": "Quantum-safe cryptography. Simply.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc-rs -p tsconfig.build.json",
+    "typecheck": "tsc-rs --noEmit",
+    "lint": "oxlint src",
+    "format:check": "oxfmt --check src",
+    "format": "oxfmt src",
+    "test": "bun test ./tests/unit ./tests/integration",
+    "test:integration": "bun test ./tests/integration",
+    "test:types": "tsc-rs --noEmit",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run test",
+    "bench": "bun test ./bench",
+    "pack:check": "bun pm pack --dry-run"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^22.0.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "tsc-rs": "^0.8.0"
+  },
+  "trustedDependencies": [
+    "tsc-rs"
+  ],
+  "keywords": [
+    "post-quantum",
+    "cryptography",
+    "ml-dsa",
+    "ml-kem",
+    "quantum-safe"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gala-pl/q"
+  },
+  "bugs": {
+    "url": "https://github.com/gala-pl/q/issues"
+  },
+  "homepage": "https://github.com/gala-pl/q#readme"
+}
